@@ -261,3 +261,163 @@
   .learn-session-card,.quiz-card,.flashcard-face {padding:18px 16px;}
   .flashcard-actions {gap:7px;}
 }
+/* ===== V5.2 ICON HOTFIX — warm yellow + bigger icons ===== */
+
+/* ყველა PNG იკონის საერთო სტილი */
+.v5-png {
+  --v5-size: 42px !important;
+  filter:
+    sepia(1)
+    saturate(5.2)
+    hue-rotate(338deg)
+    brightness(1.03)
+    contrast(1.08)
+    drop-shadow(0 1px 2px rgba(130, 91, 24, 0.22)) !important;
+}
+
+/* სექციის პატარა იკონები */
+.v4-yellow-icon.v5-icon-slot {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #fff4cc 0%, #ffe39b 100%) !important;
+  border: 1px solid #f3d27b !important;
+}
+
+.v4-yellow-icon .v5-png {
+  --v5-size: 38px !important;
+}
+
+/* ქვედა ნავიგაცია */
+.v4-bottom-nav button {
+  min-height: 70px !important;
+  padding: 8px 4px !important;
+  gap: 5px !important;
+}
+
+.v4-bottom-nav button .v5-png,
+#mobile-nav .v5-png {
+  --v5-size: 40px !important;
+}
+
+.v4-bottom-nav button small {
+  font-size: 0.76rem !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: #3a3242 !important;
+}
+
+.v4-bottom-nav button.active {
+  background: linear-gradient(180deg, #ffe9a8 0%, #ffd46f 100%) !important;
+  box-shadow: 0 6px 14px rgba(230, 179, 76, 0.28) !important;
+}
+
+.v4-bottom-nav button.active .v5-png {
+  filter:
+    sepia(1)
+    saturate(5.5)
+    hue-rotate(338deg)
+    brightness(1.02)
+    contrast(1.1)
+    drop-shadow(0 1px 2px rgba(145, 98, 23, 0.28)) !important;
+}
+
+/* სიტყვების ბარათებზე იკონები */
+.v4-word-picture.v5-icon-slot {
+  height: 56px !important;
+}
+
+.v4-word-picture .v5-png {
+  --v5-size: 54px !important;
+}
+
+/* დონეების ბარათები */
+.v4-level-icon .v5-png {
+  --v5-size: 50px !important;
+}
+
+/* დღის ფრაზის იკონი */
+.v4-phrase .daily-phrase-label .v5-png {
+  --v5-size: 36px !important;
+}
+
+/* vocabulary აუდიო და ფავორიტი */
+.vocab-fav.v5-icon-slot,
+.vocab-audio-btn.v5-icon-slot {
+  width: 42px !important;
+  height: 42px !important;
+  background: linear-gradient(180deg, #fff7df 0%, #ffeaba 100%) !important;
+  border: 1px solid #edd28e !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 8px rgba(126, 102, 49, 0.12) !important;
+}
+
+.vocab-fav.v5-icon-slot .v5-png,
+.vocab-audio-btn.v5-icon-slot .v5-png {
+  --v5-size: 32px !important;
+}
+
+/* მარჯვენა მენიუს იკონები */
+.rs-nav-icon.v5-icon-slot {
+  min-width: 40px !important;
+  width: 40px !important;
+}
+
+.rs-nav-icon .v5-png {
+  --v5-size: 36px !important;
+}
+
+/* ღილაკების იკონები */
+.v5-button-icon .v5-png {
+  --v5-size: 30px !important;
+}
+
+.v5-png-button.fc-btn .v5-png {
+  --v5-size: 32px !important;
+}
+
+.v5-png-button.learn-audio-btn .v5-png,
+.v5-png-button.quiz-next-btn .v5-png {
+  --v5-size: 28px !important;
+}
+
+/* მთავარი CTA ისრის იკონი */
+.v4-cta .v5-png {
+  --v5-size: 28px !important;
+}
+
+/* ტარგეტის დიდი იკონი */
+.v4-target.v5-icon-slot .v5-png {
+  --v5-size: 74px !important;
+}
+
+/* მობილურზე დამატებითი გამსხვილება */
+@media (max-width: 600px) {
+  .v5-png {
+    --v5-size: 40px !important;
+  }
+
+  .v4-bottom-nav button .v5-png,
+  #mobile-nav .v5-png {
+    --v5-size: 38px !important;
+  }
+
+  .v4-yellow-icon .v5-png {
+    --v5-size: 36px !important;
+  }
+
+  .v4-word-picture .v5-png {
+    --v5-size: 48px !important;
+  }
+
+  .v4-level-icon .v5-png {
+    --v5-size: 44px !important;
+  }
+
+  .vocab-fav.v5-icon-slot .v5-png,
+  .vocab-audio-btn.v5-icon-slot .v5-png {
+    --v5-size: 30px !important;
+  }
+}
