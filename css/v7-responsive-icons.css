@@ -1,0 +1,210 @@
+/* DeutschGeo v5.3 — icons SCALE TO THEIR BOXES.
+   PNG sprite atlas retained: background-size 600% 400%.
+   Slot sizes adapt to actual card/button dimensions; icon fills 88–96% of slot.
+   Unlike the previous blanket 42px !important, icon scale is contextual. */
+:root {
+  --icon-gold:#e5a22e;
+  --icon-gold-light:#fff0c7;
+}
+.v5-png {
+  /* Keep every pictogram square at percentage widths. */
+  --v5-size:clamp(32px,2.5em,48px);
+  display:block;
+  inline-size:var(--v5-size);
+  block-size:auto;
+  aspect-ratio:1/1;
+  flex:0 0 auto;
+  min-inline-size:0;min-block-size:0;
+  max-inline-size:100%;max-block-size:100%;
+  background-size:600% 400%;
+  background-repeat:no-repeat;
+  background-color:transparent;
+  image-rendering:auto;
+  filter:sepia(.75) saturate(2.45) hue-rotate(348deg) contrast(1.14) drop-shadow(0 2px 2px #77552222);
+}
+.v5-icon-slot {box-sizing:border-box;min-inline-size:0;}
+/* Primary five-button navigation — about 92% of available icon slot. */
+.v4-bottom-nav button {
+  min-inline-size:0;
+  min-block-size:clamp(78px,8.8vh,93px);
+  gap:3px;
+  padding:6px 2px;
+}
+.v4-bottom-nav button>span.v5-icon-slot {
+  display:grid;
+  place-items:center;
+  inline-size:100%;
+  block-size:clamp(51px,6.5vh,62px);
+  min-block-size:0;
+  flex:0 0 auto;
+}
+#mobile-nav button .v5-icon-slot .v5-png,
+.v4-bottom-nav button .v5-png {
+  --v5-size:min(92%,59px);
+}
+.v4-bottom-nav button small {font-weight:800;line-height:1.22;}
+/* Large dashboard word pictograms respond to the card width. */
+.v4-word {min-inline-size:0;min-block-size:170px;}
+.v4-word-picture.v5-icon-slot {
+  inline-size:100%;block-size:clamp(66px,18vw,86px);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.v4-word-picture.v5-icon-slot .v5-png {--v5-size:min(94%,84px);}
+.v4-word strong,.v4-word small {max-inline-size:100%;overflow-wrap:anywhere;}
+/* CEFR level cards: icon is approximately 90% of a responsive art box. */
+.v4-level {min-block-size:156px;}
+.v4-level-icon.v5-icon-slot {
+  inline-size:clamp(60px,8vw,84px);
+  block-size:clamp(60px,8vw,84px);
+  min-inline-size:0;min-block-size:0;
+  display:grid;place-items:center;
+  margin-block-start:-28px;
+}
+.v4-level-icon .v5-png {--v5-size:90%;}
+/* Headings: scalable icon well centered in warm golden tile. */
+.v4-yellow-icon.v5-icon-slot {
+  inline-size:clamp(46px,4.5vw,58px);
+  block-size:clamp(46px,4.5vw,58px);
+  min-inline-size:0;min-block-size:0;
+  display:inline-grid;place-items:center;
+  flex:0 0 auto;
+  margin-inline-end:7px;
+  border-radius:15px;
+  border:1px solid #f4d17c;
+  background:linear-gradient(155deg,#fff8df,#ffe3a2);
+}
+.v4-yellow-icon.v5-icon-slot .v5-png {--v5-size:90%;}
+.v4-section-head h2 {display:flex;align-items:center;flex-wrap:wrap;gap:2px;}
+/* Search, sound and hero actions: take roughly 85–90% of slot. */
+.v4-search>span.v5-icon-slot {
+  inline-size:clamp(38px,4vw,48px);
+  block-size:clamp(38px,4vw,48px);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.v4-search>span .v5-png {--v5-size:90%;}
+.v4-sound>span.v5-icon-slot {
+  inline-size:clamp(37px,3.8vw,52px);
+  block-size:clamp(37px,3.8vw,52px);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.v4-sound>span .v5-png {--v5-size:92%;}
+.v4-cta>span.v5-icon-slot {
+  inline-size:clamp(30px,2.9vw,40px);
+  block-size:clamp(30px,2.9vw,40px);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.v4-cta>span.v5-icon-slot .v5-png {--v5-size:94%;}
+.v4-phrase .daily-phrase-label .v5-png {--v5-size:clamp(38px,3vw,47px);}
+.v4-target.v5-icon-slot {
+  display:grid;place-items:center;
+  inline-size:clamp(84px,11vw,116px);
+  block-size:clamp(84px,11vw,116px);
+  flex:0 0 auto;
+}
+.v4-target.v5-icon-slot .v5-png {--v5-size:90%;}
+/* Vocabulary: icon fills 90% of its 48–56px touch target. */
+.vocab-fav.v5-icon-slot,.vocab-audio-btn.v5-icon-slot {
+  inline-size:clamp(49px,5vw,56px);
+  block-size:clamp(49px,5vw,56px);
+  display:grid;place-items:center;
+  border-radius:15px;
+  background:linear-gradient(155deg,#fff8e2,#ffe6ae);
+  border:1px solid #efcf8d;
+  opacity:1;
+}
+.vocab-fav.v5-icon-slot .v5-png,
+.vocab-audio-btn.v5-icon-slot .v5-png {--v5-size:90%;}
+.vocab-card {padding-inline-end:70px;padding-block-end:64px;min-block-size:152px;}
+/* Side navigation: 90% icon, compact text, ample tap space. */
+.rs-nav-item {min-block-size:55px;gap:9px;}
+.rs-nav-icon.v5-icon-slot {
+  inline-size:clamp(44px,3.4vw,53px);
+  block-size:clamp(44px,3.4vw,53px);
+  min-inline-size:0;
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.rs-nav-icon.v5-icon-slot .v5-png {--v5-size:92%;}
+.v4-cat-menu.v5-icon-slot {
+  display:grid;place-items:center;
+  inline-size:47px;block-size:47px;
+  min-inline-size:47px;flex:0 0 47px;
+}
+.v4-cat-menu.v5-icon-slot .v5-png {--v5-size:90%;}
+.v4-round-action.v5-icon-slot .v5-png {--v5-size:92%;}
+/* Buttons with a textual label: size icon from its own button-inline box. */
+.v5-button-icon {
+  display:grid;place-items:center;
+  inline-size:clamp(32px,2.4em,42px);
+  block-size:clamp(32px,2.4em,42px);
+  flex:0 0 auto;line-height:0;
+}
+.v5-button-icon .v5-png {--v5-size:92%;}
+.v5-png-button.fc-btn {gap:4px 6px;min-block-size:76px;}
+.v5-png-button.fc-btn .v5-png,
+.v5-png-button.learn-audio-btn .v5-png,
+.v5-png-button.quiz-next-btn .v5-png,
+.v5-png-button.vfb-btn .v5-png {--v5-size:90%;}
+.v4-inline-link.v5-png-button {gap:4px;}
+.v4-inline-link.v5-png-button .v5-button-icon {inline-size:31px;block-size:31px;}
+.v4-inline-link.v5-png-button .v5-png {--v5-size:93%;}
+.v4-goal-check.v5-icon-slot {
+  inline-size:40px;block-size:40px;
+  min-inline-size:40px;display:grid;place-items:center;
+}
+.v4-goal-check .v5-png {--v5-size:88%;}
+.achievement-icon.v5-icon-slot {
+  inline-size:clamp(76px,9vw,100px);
+  block-size:clamp(76px,9vw,100px);
+  display:grid;place-items:center;
+  margin-inline:auto;
+}
+.achievement-icon .v5-png {--v5-size:90%;}
+.stat-card-icon.v5-icon-slot {
+  inline-size:clamp(65px,6vw,82px);
+  block-size:clamp(65px,6vw,82px);
+  display:grid;place-items:center;
+  flex:0 0 auto;
+}
+.stat-card-icon .v5-png {--v5-size:90%;}
+/* Decorative graphics are restrained so they never obscure text. */
+.v5-ornament .v5-png {--v5-size:clamp(54px,6vw,78px);}
+.v4-words .v5-ornament {opacity:.24;}
+.v4-progress .v5-ornament {opacity:.17;}
+@media(max-width:600px) {
+  .v4-bottom-nav button {min-block-size:82px;gap:2px;}
+  .v4-bottom-nav button>span.v5-icon-slot {block-size:55px;}
+  .v4-bottom-nav button .v5-png {--v5-size:min(92%,58px);}
+  .v4-word-picture.v5-icon-slot {block-size:clamp(62px,19vw,78px);}
+  .v4-word-picture.v5-icon-slot .v5-png {--v5-size:min(94%,76px);}
+  .v4-word {min-block-size:166px;}
+  .v4-level-icon.v5-icon-slot {
+    inline-size:68px;block-size:68px;margin-block-start:-30px;
+  }
+  .v4-level-icon.v5-icon-slot .v5-png {--v5-size:92%;}
+  .v4-yellow-icon.v5-icon-slot {
+    inline-size:48px;block-size:48px;min-inline-size:48px;
+  }
+  .v4-yellow-icon.v5-icon-slot .v5-png {--v5-size:90%;}
+  .vocab-fav.v5-icon-slot,.vocab-audio-btn.v5-icon-slot {
+    inline-size:53px;block-size:53px;
+  }
+  .vocab-card {padding-inline-end:70px;padding-block-end:65px;}
+  .v4-search>span.v5-icon-slot {inline-size:42px;block-size:42px;}
+  .rs-nav-icon.v5-icon-slot {inline-size:49px;block-size:49px;}
+  .v5-button-icon {inline-size:clamp(32px,2.4em,40px);block-size:clamp(32px,2.4em,40px);}
+  .v4-target.v5-icon-slot {inline-size:88px;block-size:88px;}
+  .v4-cat-menu.v5-icon-slot {inline-size:42px;block-size:42px;min-inline-size:42px;flex-basis:42px;}
+  .v4-inline-link.v5-png-button .v5-button-icon {inline-size:31px;block-size:31px;}
+  .v4-goal-check.v5-icon-slot {inline-size:42px;block-size:42px;}
+}
+@media(max-width:375px) {
+  .v4-bottom-nav button>span.v5-icon-slot {block-size:49px;}
+  .v4-bottom-nav button .v5-png {--v5-size:min(91%,51px);}
+  .v4-bottom-nav button small {font-size:.69rem;}
+  .v4-word-picture.v5-icon-slot .v5-png {--v5-size:min(93%,66px);}
+  .v4-word {min-block-size:155px;}
+  .v4-level-icon.v5-icon-slot {inline-size:61px;block-size:61px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .v5-png {transition:none!important;animation:none!important;}
+}
