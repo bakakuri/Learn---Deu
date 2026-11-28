@@ -36,7 +36,7 @@
   :root {--header-h:60px;}
   #header {height:60px;}
   #page-area {padding:12px 13px 110px;}
-  .v4-cat-menu {display:none;}
+  .v4-cat-menu {display:flex;align-items:center;justify-content:center;width:28px;min-width:28px;font-size:.9rem;}
   .v4-header {padding:0 14px;}
   .v4-round-action {display:none;}
   .v4-flag {font-size:1.8rem;}

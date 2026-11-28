@@ -345,7 +345,7 @@ function navigate(page){
   if(page==="flash") renderFlashcard();
   if(page==="quiz") renderQuiz();
   if(page==="vocab") renderVocab();
-  if(page==="home"){ renderWeeklyChart(); renderDailyPhrase(); }
+  if(page==="home"){ renderWeeklyChart(); renderDailyPhrase(); if(typeof renderModernHome==="function")renderModernHome(); }
   if(page==="achievements") renderAchievements();
   if(page==="tests") renderTests();
 }
