@@ -22,6 +22,7 @@ let state = {
   theme:"default",
   flashCategory:"all",
   vocabFilter:"all",
+  vocabCategory:null,
   quizType:"de-ka",
   grammarViewed:0,
   perfectQuiz:0,
@@ -72,10 +73,7 @@ function normalizeState(){
 function getSRSData(de){
   return state.reviewWords[de] || {interval:0, due:null, ease:2.5, reps:0};
 }
-function dedupeVocab(list){
-  const seen=new Set();
-  return list.filter(w=>w && !seen.has(w.de) && (seen.add(w.de),true));
-}
+function dedupeVocab(list){ return DeutschGeoVocabulary.unique(list); }
 function getPriorityVocab(filterFn=()=>true){
   return dedupeVocab(
     state.priorityWords
@@ -100,72 +98,47 @@ function getReinforceVocab(filterFn=()=>true){
   );
 }
 function getReviewWords(filterFn=()=>true){
-  return dedupeVocab([
-    ...getPriorityVocab(filterFn),
-    ...getDueWords().filter(filterFn),
-    ...getUnstartedWords().filter(filterFn),
-    ...getReinforceVocab(filterFn),
-  ]);
+  // Reviews must not include words never studied before.
+  return dedupeVocab([...getPriorityVocab(filterFn),...getDueWords().filter(filterFn)]);
 }
 function buildStudyPool(filterFn=()=>true){
-  return shuffle(getReviewWords(filterFn));
+  // Prioritize review, then introduce unseen vocabulary.
+  return dedupeVocab([...getPriorityVocab(filterFn),...shuffle(getDueWords().filter(filterFn)),...shuffle(getUnstartedWords().filter(filterFn))]);
 }
-function updateSRS(de, rating){
-  // rating 0=hard,1=ok,2=easy
-  let {interval,ease,reps} = getSRSData(de);
 
-  const addUnique = (arr, val) => { if(!arr.includes(val)) arr.push(val); };
-  const remove = (arr, val) => arr.filter(w=>w!==val);
-
+function updateSRS(de,rating){
+  // Algorithm is isolated and unit-tested in js/core/srs.js.
+  const next=DeutschGeoSRS.schedule(getSRSData(de),rating);
+  const remove=(arr,val)=>arr.filter(w=>w!==val);
+  const addUnique=(arr,val)=>{if(!arr.includes(val))arr.push(val);};
   if(rating===0){
-    interval = Math.max(1, Math.min(interval || 1, 1));
-    reps = 0;
-    ease = Math.max(1.3, ease - 0.2);
-    state.learnedWords = remove(state.learnedWords, de);
-    state.reinforceWords = remove(state.reinforceWords, de);
-    addUnique(state.difficultWords, de);
-    state.priorityWords = [de, ...state.priorityWords.filter(w=>w!==de)];
-  } else {
-    reps++;
+    state.learnedWords=remove(state.learnedWords,de);
+    state.reinforceWords=remove(state.reinforceWords,de);
+    addUnique(state.difficultWords,de);
+    state.priorityWords=[de,...state.priorityWords.filter(w=>w!==de)];
+  }else{
+    state.difficultWords=remove(state.difficultWords,de);
+    state.priorityWords=remove(state.priorityWords,de);
     if(rating===1){
-      interval = reps===1 ? 1 : reps===2 ? 3 : Math.round(interval * ease);
-      ease = Math.max(1.3, ease - 0.05);
-      addUnique(state.reinforceWords, de);
-    } else {
-      interval = reps===1 ? 1 : reps===2 ? 4 : Math.round(interval * ease * 1.1);
-      ease = Math.min(3.0, ease + 0.1);
-      state.reinforceWords = remove(state.reinforceWords, de);
+      addUnique(state.reinforceWords,de);
+      showToast('🔄 '+de+' — განმეორება დაგეგმილია');
+    }else{
+      state.reinforceWords=remove(state.reinforceWords,de);
+      addUnique(state.learnedWords,de);
+      showToast('✅ '+de+' — ნასწავლია');
     }
-    if(rating===2){
-      addUnique(state.learnedWords, de);
-      showToast(`✅ "${de}" ნასწავლად მოინიშნა!`);
-    } else {
-      addUnique(state.reinforceWords, de);
-      showToast(`✅ "${de}" გასამეორებლად მოინიშნა!`);
-    }
-    state.difficultWords = remove(state.difficultWords, de);
-    state.priorityWords = state.priorityWords.filter(w=>w!==de);
     checkAchievements();
   }
-
-  const due = new Date();
-  due.setDate(due.getDate()+interval);
-  state.reviewWords[de] = {interval, due:due.toISOString(), ease, reps};
-  saveState();
+  state.reviewWords[de]=next;
+  saveState();updateUI();
 }
-
-function isDue(de){
-  const d=getSRSData(de);
-  if(!d.due) return false;
-  return new Date(d.due) <= new Date();
-}
-function getDueWords(){ return VOCABULARY.filter(w=>isDue(w.de)&&!state.learnedWords.includes(w.de)); }
+function isDue(de){ return DeutschGeoSRS.isDue(getSRSData(de)); }
+function getDueWords(){ return VOCABULARY.filter(w=>isDue(w.de)); }
 function getLearnedVocab(){ return VOCABULARY.filter(w=>state.learnedWords.includes(w.de)); }
 function getUnstartedWords(){ return VOCABULARY.filter(w=>!state.reviewWords[w.de]&&!state.learnedWords.includes(w.de)); }
-
-// ────────────────────────────────────────────
 // XP & LEVELS
-// ────────────────────────────────────────────
+
+
 const LEVEL_DEFS = [
   {from:0,next:100,label:"დონე 1 · Anfänger"},
   {from:100,next:300,label:"დონე 2 · Grundkenntnisse"},
@@ -178,9 +151,10 @@ const LEVEL_DEFS = [
 ];
 function getLevel(){ return LEVEL_DEFS.find(l=>state.xp<l.next)||LEVEL_DEFS[LEVEL_DEFS.length-1]; }
 
+function localDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function addXP(amount, showMsg=true){
   state.xp += amount;
-  const today = new Date().toISOString().split("T")[0];
+  const today = localDateKey(new Date());
   state.weeklyXP[today] = (state.weeklyXP[today]||0)+amount;
   saveState(); updateUI();
   if(showMsg) showToast(`+${amount} XP ⚡`);
@@ -263,7 +237,7 @@ async function loadData(){
       fetch("json/daily_phrases.json"),
       fetch("json/achievements.json")
     ]);
-    VOCABULARY = await vr.json();
+    VOCABULARY = dedupeVocab(await vr.json());
     DAILY_PHRASES = await pr.json();
     ACHIEVEMENTS_DEF = await ar.json();
   }catch(e){
@@ -399,7 +373,7 @@ function renderWeeklyChart(){
   let bars=[], maxXP=1;
   for(let i=6;i>=0;i--){
     const d=new Date(today); d.setDate(d.getDate()-i);
-    const key=d.toISOString().split("T")[0];
+    const key=localDateKey(d);
     const xp=state.weeklyXP[key]||0;
     if(xp>maxXP) maxXP=xp;
     bars.push({xp, label:days[d.getDay()], isToday:i===0});
@@ -464,8 +438,8 @@ function filterCategories(val){
     g.style.display=g.dataset.cat.includes(val.toLowerCase())?"":"none";
   });
 }
-function filterByCategory(cat){ state.vocabFilter=cat; state.currentVocabPage=1; navigate("vocab"); setTimeout(renderVocab,100); }
-function filterByCategoryLevel(cat,level){ state.vocabFilter=level; state.currentVocabPage=1; navigate("vocab"); setTimeout(renderVocab,100); }
+function filterByCategory(cat){ state.vocabCategory=null; state.vocabFilter=cat; state.currentVocabPage=1; navigate("vocab"); }
+function filterByCategoryLevel(cat,level){ state.vocabCategory=cat; state.vocabFilter=level; state.currentVocabPage=1; navigate("vocab"); }
 
 // ────────────────────────────────────────────
 // VOCABULARY — PAGINATION 20/page
@@ -473,6 +447,9 @@ function filterByCategoryLevel(cat,level){ state.vocabFilter=level; state.curren
 const VOCAB_LEVELS=["all","A1","A2","B1","B2","C1","C2"];
 const PAGE_SIZE=20;
 
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
 function renderVocab(){
   const filters=document.getElementById("vocab-filters");
   if(filters&&!filters.children.length){
@@ -484,6 +461,7 @@ function renderVocab(){
   document.querySelectorAll("#vocab-filters .vfb-btn").forEach(b=>b.classList.toggle("active",b.dataset.filter===state.vocabFilter));
   const q=(document.getElementById("vocab-search")?.value||"").toLowerCase();
   let words=VOCABULARY.filter(w=>{
+    if(state.vocabCategory && w.cat!==state.vocabCategory) return false;
     if(state.vocabFilter==="fav") return state.favoriteWords.includes(w.de);
     if(state.vocabFilter==="learned") return state.learnedWords.includes(w.de);
     if(state.vocabFilter==="review") return isDue(w.de);
@@ -511,6 +489,7 @@ function renderVocab(){
       <div class="vocab-de">${deText}</div>
       <div class="vocab-phonetic">${w.phonetic}</div>
       <div class="vocab-ka">${w.ka}</div>
+      ${w.alternateTranslations?.length?`<div class="vocab-ka-alt">ასევე: ${w.alternateTranslations.map(escapeHTML).join("; ")}</div>`:""}
       ${w.example?`<div style="font-size:0.72rem;color:var(--text3);margin-top:4px;font-style:italic;">${w.example}</div>`:""}
       <span class="vocab-fav ${state.favoriteWords.includes(w.de)?"active":""}" onclick="toggleFav(event,'${w.de.replace(/'/g,"\\'")}')">❤️</span>
       <button class="vocab-audio-btn" onclick="event.stopPropagation();speak('${deText.replace(/'/g,"\\'")}')">🔊</button>
@@ -537,7 +516,7 @@ function renderPagination(totalPages){
   el.innerHTML=btns;
 }
 function setVocabPage(p){ if(p<1) return; state.currentVocabPage=p; renderVocab(); document.getElementById("page-vocab")?.scrollTo(0,0); }
-function setVocabFilter(f){ state.vocabFilter=f; state.currentVocabPage=1; saveState(); renderVocab(); }
+function setVocabFilter(f){ state.vocabCategory=null; state.vocabFilter=f; state.currentVocabPage=1; saveState(); renderVocab(); }
 function toggleFav(e,de){
   e.stopPropagation();
   const i=state.favoriteWords.indexOf(de);
@@ -549,10 +528,11 @@ function toggleFav(e,de){
 // ────────────────────────────────────────────
 // STRUCTURED LEARNING SESSION
 // ────────────────────────────────────────────
-let learnWords=[], learnIdx=0, learnSessionAwarded=false;
+let learnWords=[], learnIdx=0, learnSessionAwarded=false, learnRetries={};
 
 function startLearningSession(){
   learnSessionAwarded=false;
+  learnRetries={};
   learnWords = buildStudyPool(()=>true).slice(0, 20);
   if(!learnWords.length){
     navigate("learn");
@@ -601,6 +581,7 @@ function renderLearnWord(){
       <div class="learn-word-de">${deText}</div>
       <div class="learn-word-phonetic">${w.phonetic}</div>
       <div class="learn-word-ka">${w.ka}</div>
+      ${w.alternateTranslations?.length?`<div class="vocab-ka-alt">ასევე: ${w.alternateTranslations.map(escapeHTML).join("; ")}</div>`:""}
       ${w.example?`<div class="learn-word-example">"${w.example}"</div>`:""}
       <button class="learn-audio-btn" onclick="speak('${deText.replace(/'/g,"\\'")}')">🔊 მოუსმინე</button>
       <div style="font-size:0.75rem;color:var(--text3);margin-bottom:10px;">📊 SRS: ${srs.reps} გამ. · ინტ. ${srs.interval||0}დ.</div>
@@ -618,18 +599,17 @@ function renderLearnWord(){
 }
 function learnRate(r){
   if(learnIdx>=learnWords.length) return;
-  const xpM=[2,5,10];
   const current=learnWords[learnIdx];
-  addXP(xpM[r],false);
+  addXP([2,5,10][r],false);
   updateSRS(current.de,r);
   if(r===0){
-    learnWords.splice(learnIdx+1,0,current);
-    learnIdx++;
-  } else {
-    learnIdx++;
+    const n=(learnRetries[current.de]||0)+1;
+    learnRetries[current.de]=n;
+    if(n<=2) learnWords.splice(Math.min(learnIdx+3,learnWords.length),0,current);
   }
-  renderLearnWord();
+  learnIdx++; renderLearnWord();
 }
+
 function learnGoBack(){ if(learnIdx>0){ learnIdx--; renderLearnWord(); } }
 function learnSkip(){ learnIdx++; renderLearnWord(); }
 
@@ -671,12 +651,12 @@ function toggleGrammar(i){
 // ────────────────────────────────────────────
 // FLASHCARDS — SRS-DRIVEN
 // ────────────────────────────────────────────
-let flashWords=[], flashIdx=0, isFlipped=false, flashPoolSignature="";
+let flashWords=[], flashIdx=0, isFlipped=false, flashPoolSignature="", flashRetries={};
 
 function getFlashPool(){
   const cat=state.flashCategory||"all";
   const f=w=>cat==="all" ? true : (VOCAB_LEVELS.slice(1).includes(cat)?w.level===cat:w.cat===cat);
-  return buildStudyPool(f, 8);
+  return buildStudyPool(f).slice(0,12);
 }
 
 function renderFlashcard(){
@@ -693,6 +673,7 @@ function renderFlashcard(){
   if(!flashWords.length || flashPoolSignature!==signature){
     flashWords=getFlashPool();
     flashIdx=0;
+    flashRetries={};
     flashPoolSignature=signature;
   }
   if(!flashWords.length){
@@ -702,7 +683,10 @@ function renderFlashcard(){
       <button class="primary-btn" style="margin-top:16px;" onclick="startLearningSession()">🚀 სწავლის დაწყება</button></div>`;
     return;
   }
-  if(flashIdx>=flashWords.length) flashIdx=0;
+  if(flashIdx>=flashWords.length){
+    document.getElementById('flashcard-area').innerHTML = '<div class="learn-complete-card"><div class="learn-complete-emoji">🎉</div><div class="learn-complete-title">სესია დასრულდა!</div><button class="primary-btn" onclick="restartFlashSession()">🔁 ახალი სესია</button></div>';
+    return;
+  }
   isFlipped=false;
   const w=flashWords[flashIdx];
   const srs=getSRSData(w.de);
@@ -722,6 +706,7 @@ function renderFlashcard(){
         <div class="flashcard-face flashcard-back">
           <div class="fc-category">${w.level}</div>
           <div class="fc-ka">${w.ka}</div>
+           ${w.alternateTranslations?.length?`<div class="vocab-ka-alt">ასევე: ${w.alternateTranslations.map(escapeHTML).join("; ")}</div>`:""}
           <div class="fc-phonetic">${w.phonetic}</div>
           ${w.example?`<div class="fc-example">"${w.example}"</div>`:""}
           <button class="learn-audio-btn" style="margin-top:12px;" onclick="event.stopPropagation();speak('${deText.replace(/'/g,"\\'")}')">🔊</button>
@@ -738,22 +723,24 @@ function renderFlashcard(){
 }
 function flipCard(){ document.getElementById("fc-scene")?.classList.toggle("flipped"); isFlipped=!isFlipped; }
 function nextFlash(rating){
+  if(flashIdx>=flashWords.length) return;
   const rMap={hard:0,ok:1,easy:2}, xpMap={hard:2,ok:5,easy:10};
   const current=flashWords[flashIdx];
-  addXP(xpMap[rating],false);
-  updateSRS(current.de,rMap[rating]);
-  if(rating==="hard"){
-    flashWords.splice(flashIdx+1,0,current);
-    flashIdx = Math.min(flashIdx+1, flashWords.length-1);
-  } else {
-    flashWords=[];
-    flashPoolSignature="";
-    flashIdx=0;
+  addXP(xpMap[rating],false); updateSRS(current.de,rMap[rating]);
+  if(rating==='hard'){
+    const n=(flashRetries[current.de]||0)+1;
+    flashRetries[current.de]=n;
+    if(n<=2) flashWords.splice(Math.min(flashIdx+3,flashWords.length),0,current);
   }
-  isFlipped=false; renderFlashcard();
+  flashIdx++; isFlipped=false; renderFlashcard();
 }
+function restartFlashSession(){
+  flashWords=[];flashIdx=0;flashPoolSignature='';flashRetries={};
+  renderFlashcard();
+}
+
 function setFlashFilter(v){
-  state.flashCategory=v; flashIdx=0; flashWords=[]; flashPoolSignature="";
+  state.flashCategory=v; flashIdx=0; flashWords=[]; flashPoolSignature=""; flashRetries={};
   document.querySelectorAll("[data-ff]").forEach(b=>b.classList.toggle("active",b.dataset.ff===v));
   renderFlashcard();
 }
@@ -774,9 +761,10 @@ function handleKeyboard(e){
 // ────────────────────────────────────────────
 // QUIZ — LEARNED WORDS ONLY
 // ────────────────────────────────────────────
-let quizSet=[], quizIdx=0, quizScore=0, quizAnswered=false, quizSessionAwarded=false;
+let quizSet=[], quizIdx=0, quizScore=0, quizAnswered=false, quizSessionAwarded=false, activeTest=null;
 
 function renderQuiz(){
+  activeTest=null;
   quizSessionAwarded=false;
   const typeSel=document.getElementById("quiz-types");
   if(typeSel&&!typeSel.children.length){
@@ -792,14 +780,17 @@ function renderQuiz(){
       <button class="primary-btn" onclick="startLearningSession()">🚀 სწავლის დაწყება</button></div>`;
     return;
   }
-  quizSet=pool.sort(()=>Math.random()-0.5).slice(0,Math.min(15,pool.length));
+  const eligible=state.quizType==="article"?pool.filter(w=>["der","die","das"].includes(w.article)):pool;
+  if(eligible.length<4){document.getElementById("quiz-area").textContent="მინიმუმ 4 შესაბამისი ნასწავლი სიტყვაა საჭირო.";return;}
+  quizSet=shuffle(eligible).slice(0,Math.min(15,eligible.length));
   quizIdx=0; quizScore=0; quizAnswered=false;
   renderQuizQuestion();
 }
 function setQuizType(t){
   document.querySelectorAll("[data-qt]").forEach(b=>b.classList.toggle("active",b.dataset.qt===t));
-  state.quizType=t; renderQuiz();
+  state.quizType=t; saveState(); renderQuiz();
 }
+function restartCurrentQuiz(){if(activeTest)startTest(activeTest.name,activeTest.level);else renderQuiz();}
 function renderQuizQuestion(){
   const area=document.getElementById("quiz-area");
   if(quizIdx>=quizSet.length){
@@ -808,7 +799,7 @@ function renderQuizQuestion(){
       <div class="quiz-result-emoji">${pct>=80?"🎉":pct>=50?"👍":"📚"}</div>
       <div class="quiz-result-score">${pct}%</div>
       <div class="quiz-result-msg">${quizScore}/${quizSet.length} სწორი</div>
-      <button class="quiz-restart" onclick="renderQuiz()">🔁 ხელახლა</button>
+      <button class="quiz-restart" onclick="restartCurrentQuiz()">🔁 ხელახლა</button>
     </div></div>`;
     if(!quizSessionAwarded){
       quizSessionAwarded = true;
@@ -852,7 +843,7 @@ function getWrongAnswers(w,field,pool){
       .map(x=>x[field])
   )].sort(()=>Math.random()-0.5).slice(0,3);
 }
-function shuffle(a){ return a.sort(()=>Math.random()-0.5); }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function answerQuiz(btn,answer,correct){
   if(quizAnswered) return; quizAnswered=true;
   const ok=answer===correct;
@@ -910,24 +901,23 @@ function renderTests(){
   }).join("");
 }
 function startTest(name,level){
-  const learnedPool = getLearnedVocab().filter(w=>!state.difficultWords.includes(w.de));
-  const pool=level==="fav"?learnedPool.filter(w=>state.favoriteWords.includes(w.de))
-    :level==="all"?learnedPool
-    :level==="article"?learnedPool.filter(w=>w.article)
+  const learnedPool=getLearnedVocab().filter(w=>!state.difficultWords.includes(w.de));
+  const pool=level==='fav'?learnedPool.filter(w=>state.favoriteWords.includes(w.de))
+    :level==='all'?learnedPool
+    :level==='article'?learnedPool.filter(w=>['der','die','das'].includes(w.article))
     :learnedPool.filter(w=>w.level===level);
-  if(pool.length<4){ showToast("ამ ტესტისთვის სიტყვა არ კმარა!"); return; }
-  state.quizType=level==="article"?"article":"de-ka";
-  quizSet=pool.sort(()=>Math.random()-0.5).slice(0,Math.min(20,pool.length));
-  quizIdx=0; quizScore=0; quizAnswered=false;
-  navigate("quiz");
-  document.querySelectorAll("[data-qt]").forEach(b=>b.classList.toggle("active",b.dataset.qt===state.quizType));
-  showToast(`"${name}" დაიწყო! 📝`);
+  if(pool.length<4){showToast('ამ ტესტისთვის სიტყვა არ კმარა!');return;}
+  navigate('quiz'); // The navigation renders generic quiz; replace it with the selected test.
+  activeTest={name,level};
+  state.quizType=level==='article'?'article':'de-ka';
+  quizSet=shuffle([...pool]).slice(0,Math.min(20,pool.length));
+  quizIdx=0;quizScore=0;quizAnswered=false;quizSessionAwarded=false;
+  document.querySelectorAll('[data-qt]').forEach(b=>b.classList.toggle('active',b.dataset.qt===state.quizType));
+  showToast('ტესტი დაიწყო! 📝');
   renderQuizQuestion();
 }
-
-// ────────────────────────────────────────────
 // PHONETICS
-// ────────────────────────────────────────────
+
 const PHONETICS_DATA=[
   {symbol:"ʀ",de:"Rot, Regen",ka:"ყელის 'ღ' ბგერა"},
   {symbol:"ü [y]",de:"fünf, über, grün",ka:"'ი' + მომრგვ. ტუჩები"},
@@ -1001,6 +991,7 @@ function renderQuickLessons(){
 }
 function startLesson(cat){
   const cw=VOCABULARY.filter(w=>w.cat===cat);
+  learnRetries={}; learnSessionAwarded=false;
   learnWords=buildStudyPool(w=>w.cat===cat).slice(0, 6);
   if(!learnWords.length) learnWords=cw;
   learnIdx=0;
@@ -1045,7 +1036,7 @@ function buildSettings(){
 function setTheme(t){ state.theme=t; saveState(); applyTheme(t); document.querySelectorAll("[data-tid]").forEach(e=>e.classList.toggle("active",e.dataset.tid===t)); showToast("თემა შეიცვალა!"); }
 function applyTheme(t){ document.documentElement.setAttribute("data-theme",t); }
 function saveName(){ const v=document.getElementById("name-setting").value.trim(); if(!v) return; state.name=v; saveState(); updateUI(); showToast("სახელი შენახულია! ✅"); }
-function clearStorage(){ if(!confirm("ნამდვილად გსურთ ყველა მონაცემის წაშლა?")) return; localStorage.clear(); location.reload(); }
+function clearStorage(){ if(!confirm("ნამდვილად გსურთ ყველა მონაცემის წაშლა?")) return; localStorage.removeItem("dg_state_v3"); location.reload(); }
 function exportData(){
   const d=JSON.stringify({...state,exportDate:new Date().toISOString()},null,2);
   const b=new Blob([d],{type:"application/json"});

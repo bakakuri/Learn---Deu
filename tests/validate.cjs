@@ -1,0 +1,106 @@
+/* Run: node tests/validate.cjs (Node 18+, no dependencies). */
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const root=path.join(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const json=p=>JSON.parse(read(p));
+const words=json("json/vocabulary.json");
+const phrases=json("json/daily_phrases.json");
+const achievements=json("json/achievements.json");
+const unique=require("../js/core/vocabulary.js");
+const srs=require("../js/core/srs.js");
+
+assert(Array.isArray(words)&&words.length>=700,"dictionary is missing");
+assert(Array.isArray(phrases)&&phrases.length>0,"phrases missing");
+assert(Array.isArray(achievements)&&achievements.length>0,"achievements missing");
+assert.equal(unique.unique(words).length,words.length,"duplicate German terms found");
+const supported=new Set(["A1","A2","B1","B2","C1","C2"]);
+for(const [index,w] of words.entries()){
+  for(const field of ["de","ka","phonetic","cat","level"]){
+    assert.equal(typeof w[field],"string","entry "+index+" missing "+field);
+    assert(w[field].trim(),"entry "+index+" empty "+field);
+  }
+  assert(supported.has(w.level),"bad CEFR level at "+index);
+  if(w.alternateTranslations) assert(Array.isArray(w.alternateTranslations),"invalid alternative meanings");
+}
+assert.equal(unique.unique([...words,words[0]]).length,words.length);
+
+const now=Date.UTC(2026,10,28,12);
+const first=srs.schedule(null,2,now);
+assert.equal(first.interval,2);
+assert.equal(first.reps,1);
+assert(!srs.isDue(first,now));
+assert(srs.isDue(first,now+2*86400000));
+const second=srs.schedule(first,2,now+2*86400000);
+assert.equal(second.interval,4);
+const hard=srs.schedule(second,0,now);
+assert.equal(hard.reps,0);
+assert(!srs.isDue(hard,now));
+assert(srs.isDue(hard,now+600000));
+assert.throws(()=>srs.schedule(null,4,now),RangeError);
+assert(!srs.isDue({due:"bad date"},now));
+
+const shell=read("index.html");
+for(const filepath of ["css/style.css","js/core/vocabulary.js","js/core/srs.js","js/main.js"]){
+  assert(shell.includes(filepath),"script or stylesheet not included: "+filepath);
+}
+const serviceWorker=read("sw.js");
+assert(serviceWorker.includes("js/core/srs.js"));
+assert(!serviceWorker.includes("fonts.googleapis.com"),"remote font must not block offline install");
+for(const filepath of ["sw.js","js/main.js","js/core/vocabulary.js","js/core/srs.js"]){
+  new vm.Script(read(filepath),{filename:filepath});
+}
+
+// Browser-free integration tests: load main.js into lightweight DOM stubs.
+const element=()=>({
+  classList:{add(){},remove(){},toggle(){}},style:{},
+  children:[],innerHTML:"",textContent:"",value:"",dataset:{}
+});
+const ui=new Map();
+const ctx={
+  console,Date,Math,JSON,Set,Map,
+  window:{addEventListener(){},speechSynthesis:null},
+  document:{
+    documentElement:{setAttribute(){}},
+    querySelectorAll(){return [];},querySelector(){return null;},
+    getElementById(id){if(!ui.has(id))ui.set(id,element());return ui.get(id);}
+  },
+  localStorage:{getItem(){return null;},setItem(){},removeItem(){}},
+  DeutschGeoSRS:srs,DeutschGeoVocabulary:unique,
+  setTimeout(){return 1;},clearTimeout(){}
+};
+vm.createContext(ctx);
+vm.runInContext(read("js/main.js"),ctx,{timeout:5000,filename:"js/main.js"});
+const fixture=[...Array.from({length:6},(_,i)=>({
+  de:"A1-"+i,ka:"ქართული "+i,phonetic:"a",cat:"კატეგორია",level:"A1",article:"der"
+})),...Array.from({length:6},(_,i)=>({
+  de:"A2-"+i,ka:"ქართული "+(i+6),phonetic:"a",cat:"კატეგორია",level:"A2",article:""
+}))];
+ctx.fixture=fixture;
+vm.runInContext(
+  "VOCABULARY=fixture;state.learnedWords=fixture.map(x=>x.de);state.reviewWords={};state.priorityWords=[];state.difficultWords=[];startTest('A1 ტესტი','A1');",
+  ctx
+);
+assert.equal(vm.runInContext("quizSet.length",ctx),6);
+assert(vm.runInContext("quizSet.every(x=>x.level==='A1')",ctx));
+assert.equal(vm.runInContext("activeTest.level",ctx),"A1");
+vm.runInContext("startTest('არტიკლები','article');",ctx);
+assert(vm.runInContext("quizSet.every(x=>x.article==='der')",ctx));
+vm.runInContext(
+  "state.learnedWords=['A1-0'];state.reviewWords={'A1-0':{due:new Date(Date.now()-1000).toISOString(),interval:1,ease:2.5,reps:1}};",
+  ctx
+);
+assert(vm.runInContext("getReviewWords().some(x=>x.de==='A1-0')",ctx));
+assert(!vm.runInContext("getReviewWords().some(x=>x.de==='A1-1')",ctx));
+assert(vm.runInContext("buildStudyPool().some(x=>x.de==='A1-1')",ctx));
+vm.runInContext(
+  "flashWords=fixture.slice(0,4);flashIdx=0;flashPoolSignature='all';renderFlashcard=()=>{};nextFlash('easy');",
+  ctx
+);
+assert.equal(vm.runInContext("flashIdx",ctx),1);
+assert.equal(vm.runInContext("flashWords.length",ctx),4);
+console.log("PASS: JSON, deduplication, scheduling, quiz isolation, due queue, flash order, scripts and PWA.");
+console.log("Vocabulary:",words.length,"entries");

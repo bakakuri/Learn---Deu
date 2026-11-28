@@ -478,3 +478,31 @@ html, body { height: 100%; font-family: var(--font-body); background: var(--bg);
 @media (max-width: 400px) {
   .cards-grid, .vocab-grid { grid-template-columns: 1fr; }
 }
+
+/* v3.1 usability and motion refinements */
+:where(button,input,[role="button"],.rs-nav-item,.cat-item,.lesson-item,.theme-opt):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(button,.rs-nav-item,.cat-item,.theme-opt) { touch-action: manipulation; }
+:where(.primary-btn,.learn-audio-btn,.quiz-opt,.fc-btn,.lesson-item,.vocab-card,.achievement-card) {
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+@media (hover:hover) {
+  .vocab-card:hover,.achievement-card:hover,.lesson-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .primary-btn:hover,.fc-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,99,235,.18); }
+}
+:where(.primary-btn,.fc-btn,.quiz-opt,.quiz-next-btn,.learn-nav-btn,.hamburger-btn,.vocab-audio-btn) { min-height: 44px; }
+:where(.vocab-card,.section-card,.home-progress-wrap,.weekly-chart-wrap) { box-shadow: var(--shadow); }
+:where(.vocab-card,.quiz-card,.flashcard-scene) { -webkit-tap-highlight-color: transparent; }
+.vocab-ka-alt { font-size: .74rem; line-height: 1.5; color: var(--text2); margin-top: 4px; }
+@media(max-width:600px){
+  .vocab-grid { gap: 12px; }
+  #page-area { padding: 14px; }
+  .quiz-opt { min-height: 48px; }
+  .fc-btn { min-height: 52px; }
+  #toast { left: 14px; right: 14px; bottom: 18px; text-align: center; }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+}
