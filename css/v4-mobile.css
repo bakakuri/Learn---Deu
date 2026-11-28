@@ -1,0 +1,118 @@
+/* DeutschGeo v4 — mobile-first refinements matching the warm reference. */
+@media(max-width:900px) {
+  :root {--header-h:66px;}
+  #page-area {padding:14px 16px 112px;}
+  #app {height:100dvh;min-height:0;}
+  #main-content {min-width:0;}
+  .v4-header {padding:0 16px;gap:9px;}
+  .v4-cat-menu {font-size:1.15rem;width:34px;}
+  .v4-brand strong {font-size:1.07rem;}
+  .v4-brand small {font-size:.67rem;}
+  .v4-flag {font-size:1.85rem;}
+  .header-streak,.header-greeting {display:none;}
+  .v4-account {min-height:40px;padding-right:8px;}
+  #header-profile-name {max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .v4-round-action {width:40px;min-height:40px;}
+  .v4-bottom-nav {position:fixed;display:flex;bottom:0;left:0;right:0;z-index:90;align-items:stretch;justify-content:space-around;gap:4px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#fffdfaef;border-top:1px solid #f1e8df;box-shadow:0 -8px 24px #8d6c5217;backdrop-filter:blur(18px);}
+  .v4-bottom-nav button {min-width:0;flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border:0;background:transparent;border-radius:15px;color:#5f5967;cursor:pointer;min-height:57px;}
+  .v4-bottom-nav button>span {font-size:1.5rem;line-height:1.2;}
+  .v4-bottom-nav button small {font:700 .65rem/1.4 var(--font-body);}
+  .v4-bottom-nav button.active {background:linear-gradient(130deg,#ffe5a3,#ffd37c);color:#292339;box-shadow:0 3px 9px #e4b56a55;}
+  .v4-hero {min-height:287px;}
+  .v4-hero-text {padding-left:24px;padding-top:28px;width:55%;min-width:0;}
+  .v4-student {width:50%;left:3%;bottom:-25px;}
+  .v4-gate {width:57%;bottom:15px;}
+  .v4-speech {left:16%;font-size:.8rem;}
+  .v4-skyline {display:none;}
+  .v4-secondary {grid-template-columns:1fr;}
+  .v4-goal-items {grid-template-columns:1fr;}
+  .v4-goal {min-height:50px;}
+  .v4-progress-content {gap:20px;}
+  .v4-pronunciation {min-height:170px;}
+  .v4-mic {height:165px;}
+  #right-sidebar {box-shadow:var(--shadow-lg);}
+}
+@media(max-width:600px) {
+  :root {--header-h:60px;}
+  #header {height:60px;}
+  #page-area {padding:12px 13px 110px;}
+  .v4-cat-menu {display:none;}
+  .v4-header {padding:0 14px;}
+  .v4-round-action {display:none;}
+  .v4-flag {font-size:1.8rem;}
+  .v4-brand strong {font-size:1rem;}
+  .v4-brand small {font-size:.63rem;}
+  .v4-user-emoji {width:32px;height:32px;}
+  .v4-account {gap:5px;padding-left:3px;font-size:.73rem;}
+  .v4-search {margin-bottom:12px;height:45px;padding-left:14px;gap:8px;}
+  .v4-search>span {font-size:1.6rem;}
+  .v4-search input {font-size:.69rem;}
+  .v4-search button {min-height:31px;padding:0 11px;font-size:.67rem;}
+  .v4-hero {min-height:240px;border-radius:24px;margin-bottom:12px;background:linear-gradient(120deg,#fff0dc 0%,#ffead4 45%,#b3dbff 100%);}
+  .v4-hero-text {width:58%;padding:14px 0 14px 15px;z-index:5;}
+  .v4-hello {font-size:.6rem;margin-bottom:9px;max-width:95%;}
+  .v4-hero h1 {font-size:clamp(1.02rem,4.1vw,1.48rem);line-height:1.42;letter-spacing:-.055em;}
+  .v4-hero p {font-size:.68rem;max-width:200px;line-height:1.48;margin:8px 0 12px;}
+  .v4-hero .v4-cta {min-height:38px;padding:7px 11px;font-size:.68rem;gap:8px;}
+  .v4-hero-art {left:37%;}
+  .v4-hero-sun {width:205px;height:200px;right:-40px;}
+  .v4-student {width:73%;left:-12%;bottom:-10px;filter:drop-shadow(0 3px 5px #7358394d);}
+  .v4-gate {width:74%;right:-18%;bottom:17px;filter:drop-shadow(0 3px 4px #73583935);}
+  .v4-speech {top:8px;left:21%;font-size:.63rem;padding:4px 8px;border-width:1px;}
+  .v4-german-ribbon {right:6%;top:22%;font-size:1.55rem;}
+  .v4-panel {padding:13px 13px;border-radius:20px;}
+  .v4-home h2 {font-size:.88rem;}
+  .v4-section-head {margin-bottom:8px;}
+  .v4-yellow-icon {min-width:23px;margin-right:3px;font-size:1.07rem;}
+  .v4-inline-link {font-size:.62rem;min-height:27px;}
+  .v4-progress {margin-bottom:11px;}
+  .v4-progress-content {gap:13px;min-height:110px;}
+  .v4-ring {width:104px;height:104px;flex-basis:104px;padding:10px;}
+  .v4-ring strong {font-size:1.45rem;}
+  .v4-ring small {font-size:.59rem;}
+  .v4-metric {font-size:.71rem;margin:6px 0;}
+  .v4-meta-progress {font-size:.55rem;}
+  .v4-two-col {gap:9px;margin-bottom:11px;}
+  .v4-phrase,.v4-words {min-height:185px;padding:12px 9px;}
+  .v4-phrase .daily-phrase-label {font-size:.82rem;margin-bottom:9px;}
+  .v4-phrase .daily-phrase-de {font-size:.8rem;line-height:1.45;padding:9px;max-width:100%;}
+  .v4-phrase .daily-phrase-ka {font-size:.68rem;}
+  .v4-phrase .daily-phrase-phonetic {font-size:.55rem;}
+  .v4-phrase .learn-audio-btn {font-size:.64rem;min-height:30px;padding:4px 9px;}
+  .v4-tip {font-size:.59rem;line-height:1.45;padding:5px 7px;margin-top:7px;}
+  .v4-word-grid {gap:4px;}
+  .v4-word {min-height:112px;border-radius:11px;padding:6px 2px;gap:6px;}
+  .v4-word-picture {font-size:1.22rem;}
+  .v4-word strong {font-size:.54rem;line-height:1.35;}
+  .v4-word small {font-size:.53rem;line-height:1.35;}
+  .v4-all-words {font-size:.62rem;margin-top:8px;}
+  .v4-pronunciation {min-height:154px;margin-bottom:11px;}
+  .v4-pronunciation p {font-size:.68rem;}
+  .v4-sound {font-size:.83rem;min-height:37px;margin-top:10px;}
+  .v4-wave {height:29px;margin-top:7px;}
+  .v4-mic {height:132px;margin-right:-8px;}
+  .v4-roadmap {margin-bottom:11px;}
+  .v4-roadmap>p {font-size:.67rem;margin-bottom:10px;}
+  .v4-level {flex-basis:111px;min-height:114px;padding:9px;gap:5px;}
+  .v4-level-badge {font-size:.75rem;padding:2px 8px;}
+  .v4-level-icon {font-size:1.4rem;margin-top:-23px;}
+  .v4-level strong {font-size:.7rem;}
+  .v4-level small {font-size:.58rem;}
+  .v4-quiz-preview {flex-wrap:wrap;margin-bottom:11px;gap:3px;justify-content:space-between;}
+  .v4-quiz-copy {flex-basis:55%;}
+  .v4-quiz-preview p {font-size:.64rem;}
+  .v4-target {font-size:2.55rem;}
+  .v4-quiz-preview .v4-cta {min-height:36px;font-size:.69rem;padding:7px 16px;width:100%;}
+  .v4-goals {margin-bottom:11px;}
+  .v4-secondary .section-card,.v4-secondary .weekly-chart-wrap {padding:15px;margin-bottom:8px;}
+  #page-area .vocab-grid {gap:8px;}
+  #page-area .vocab-card {min-width:0;}
+}
+@media(max-width:350px) {
+  .v4-two-col {grid-template-columns:1fr;}
+  .v4-hero {min-height:220px;}
+  .v4-hero h1 {font-size:.97rem;}
+  .v4-hero p {font-size:.6rem;}
+  .v4-word strong {font-size:.75rem;}
+  .v4-word small {font-size:.65rem;}
+}

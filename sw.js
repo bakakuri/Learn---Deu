@@ -1,12 +1,14 @@
 /* DeutschGeo PWA cache v4: cache same-origin app shell, not remote fonts. */
-const CACHE_NAME="deutschgeo-v4";
+const CACHE_NAME="deutschgeo-v5";
 const PREFIX="deutschgeo-";
 const SHELL=[
   "./","./index.html","./css/style.css",
-  "./js/core/vocabulary.js","./js/core/srs.js","./js/main.js",
+  "./css/v4-theme.css","./css/v4-home.css","./css/v4-mobile.css",
+  "./js/core/vocabulary.js","./js/core/srs.js","./js/ui-layout.js","./js/ui-home.js","./js/main.js",
   "./json/vocabulary.json","./json/daily_phrases.json",
   "./json/achievements.json","./manifest.json",
-  "./img/icon-192.png","./img/icon-512.png"
+  "./img/icon-192.png","./img/icon-512.png",
+  "./assets/png/student.png","./assets/png/brandenburg-gate.png","./assets/png/microphone.png"
 ];
 self.addEventListener("install",event=>{
   event.waitUntil(

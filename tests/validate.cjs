@@ -50,10 +50,34 @@ for(const filepath of ["css/style.css","js/core/vocabulary.js","js/core/srs.js",
 const serviceWorker=read("sw.js");
 assert(serviceWorker.includes("js/core/srs.js"));
 assert(!serviceWorker.includes("fonts.googleapis.com"),"remote font must not block offline install");
-for(const filepath of ["sw.js","js/main.js","js/core/vocabulary.js","js/core/srs.js"]){
+for(const filepath of ["sw.js","js/main.js","js/ui-layout.js","js/ui-home.js","js/core/vocabulary.js","js/core/srs.js"]){
   new vm.Script(read(filepath),{filename:filepath});
 }
 
+
+const {inflateSync}=require("node:zlib");
+for(const asset of ["assets/png/student.png","assets/png/brandenburg-gate.png","assets/png/microphone.png"]){
+ const bytes=fs.readFileSync(path.join(root,asset));
+ assert.equal(bytes.subarray(0,8).toString("hex"),"89504e470d0a1a0a",asset+" PNG signature");
+ assert.equal(bytes[25],6,asset+" must have RGBA transparency");
+ const width=bytes.readUInt32BE(16),height=bytes.readUInt32BE(20);
+ let off=8,parts=[];
+ while(off<bytes.length){
+  const size=bytes.readUInt32BE(off),type=bytes.subarray(off+4,off+8).toString("ascii");
+  if(type==="IDAT")parts.push(bytes.subarray(off+8,off+8+size));
+  off+=size+12;
+  if(type==="IEND")break;
+ }
+ assert.equal(inflateSync(Buffer.concat(parts)).length,height*(width*4+1),asset+" invalid deflate payload");
+}
+for(const resource of ["js/ui-layout.js","js/ui-home.js","css/v4-theme.css","css/v4-home.css","css/v4-mobile.css"]){
+ assert(shell.includes(resource),"HTML missing "+resource);
+ assert(serviceWorker.includes("./"+resource),"PWA missing "+resource);
+}
+const layoutSource=read("js/ui-layout.js");
+for(const id of ["home-title","daily-phrase","weekly-chart","quick-lessons","modern-levels","modern-daily-words","modern-goal-items"]){
+ assert(layoutSource.includes('id="'+id+'"'),"home missing "+id);
+}
 // Browser-free integration tests: load main.js into lightweight DOM stubs.
 const element=()=>({
   classList:{add(){},remove(){},toggle(){}},style:{},

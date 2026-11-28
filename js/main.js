@@ -130,6 +130,7 @@ function updateSRS(de,rating){
     checkAchievements();
   }
   state.reviewWords[de]=next;
+  if(typeof noteModernActivity==="function")noteModernActivity("word",de);
   saveState();updateUI();
 }
 function isDue(de){ return DeutschGeoSRS.isDue(getSRSData(de)); }
@@ -291,6 +292,7 @@ function initApp(){
   updateUI();
   navigate(state.lastPage||"home");
   checkAchievements();
+  if(typeof renderModernHome==="function")renderModernHome();
 }
 
 // ────────────────────────────────────────────
@@ -324,6 +326,7 @@ function updateUI(){
   const learnedPct=total?Math.round((state.learnedWords.length/total)*100):0;
   if(q("home-progress-fill")) q("home-progress-fill").style.width=learnedPct+"%";
   if(q("home-progress-text")) q("home-progress-text").textContent=`${state.learnedWords.length} / ${total} სიტყვა ნასწავლია (${learnedPct}%)`;
+  if(typeof syncModernHome==="function")syncModernHome();
 }
 
 // ────────────────────────────────────────────
@@ -337,6 +340,7 @@ function navigate(page){
   const nav=document.querySelector(`[data-page="${page}"]`);
   if(nav) nav.classList.add("active");
   state.lastPage=page; saveState();
+  if(typeof syncModernNavigation==="function")syncModernNavigation(page);
   closeAllSidebars();
   if(page==="flash") renderFlashcard();
   if(page==="quiz") renderQuiz();
@@ -645,7 +649,7 @@ function toggleGrammar(i){
   const el=document.getElementById("gr-"+i);
   const wasOpen=el.classList.contains("open");
   el.classList.toggle("open");
-  if(!wasOpen){ addXP(3,false); state.grammarViewed=(state.grammarViewed||0)+1; saveState(); checkAchievements(); }
+  if(!wasOpen){ addXP(3,false); state.grammarViewed=(state.grammarViewed||0)+1; if(typeof noteModernActivity==="function")noteModernActivity("grammar"); saveState(); checkAchievements(); }
 }
 
 // ────────────────────────────────────────────
@@ -805,6 +809,7 @@ function renderQuizQuestion(){
       quizSessionAwarded = true;
       if(pct===100){ state.perfectQuiz=(state.perfectQuiz||0)+1; }
       state.testsCompleted++;
+      if(typeof noteModernActivity==="function")noteModernActivity("quiz");
       addXP(quizScore*8,false);
       saveState();
       checkAchievements();
