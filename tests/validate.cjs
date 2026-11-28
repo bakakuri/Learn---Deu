@@ -70,7 +70,7 @@ for(const asset of ["assets/png/student.png","assets/png/brandenburg-gate.png","
  }
  assert.equal(inflateSync(Buffer.concat(parts)).length,height*(width*4+1),asset+" invalid deflate payload");
 }
-for(const resource of ["js/ui-layout.js","js/ui-home.js","js/ui-motion.js","css/v4-theme.css","css/v4-home.css","css/v4-mobile.css","css/v5-icons.css","css/v5-motion.css"]){
+for(const resource of ["js/ui-layout.js","js/ui-home.js","js/ui-motion.js","css/v4-theme.css","css/v4-home.css","css/v4-mobile.css","css/v5-icons.css","css/v5-motion.css","css/v6-legibility.css"]){
  assert(shell.includes(resource),"HTML missing "+resource);
  assert(serviceWorker.includes("./"+resource),"PWA missing "+resource);
 }
@@ -84,6 +84,16 @@ for(const name of ["home","words","cards","microphone","menu","lesson","grammar"
   assert(atlasSource.includes('"'+name+'"'),"icon not mapped: "+name);
 }
 assert(!read("js/ui-motion.js").includes("<svg"),"no SVG icon markup allowed");
+
+// Visual regression safeguards for the mobile-reading fixes.
+const readable=read("css/v6-legibility.css");
+assert(readable.includes("@media(max-width:430px)"),"narrow-phone layout is missing");
+assert(readable.includes(".v4-two-col {grid-template-columns:minmax(0,1fr)"),"phone layout must not squeeze two cards");
+assert(readable.includes(".v4-word strong {font-size:"),"daily word labels need an explicit legible size");
+assert(readable.includes(".vocab-fav.v5-icon-slot"),"favorite icon contrast fix missing");
+assert(readable.includes("[data-theme=\"dark\"]"),"dark theme contrast overrides missing");
+const motionCode=read("js/ui-motion.js");
+assert(motionCode.includes("button.style.overflow=oldOverflow"),"ripple animation must restore clipped text");
 
 const layoutSource=read("js/ui-layout.js");
 for(const id of ["home-title","daily-phrase","weekly-chart","quick-lessons","modern-levels","modern-daily-words","modern-goal-items"]){

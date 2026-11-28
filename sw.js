@@ -1,10 +1,10 @@
 /* DeutschGeo PWA cache v4: cache same-origin app shell, not remote fonts. */
-const CACHE_NAME="deutschgeo-v6";
+const CACHE_NAME="deutschgeo-v7";
 const PREFIX="deutschgeo-";
 const SHELL=[
   "./","./index.html","./css/style.css",
   "./css/v4-theme.css","./css/v4-home.css","./css/v4-mobile.css",
-  "./css/v5-icons.css","./css/v5-motion.css",
+  "./css/v5-icons.css","./css/v5-motion.css","./css/v6-legibility.css",
   "./js/core/vocabulary.js","./js/core/srs.js","./js/ui-layout.js","./js/ui-home.js","./js/main.js","./js/ui-motion.js",
   "./json/vocabulary.json","./json/daily_phrases.json",
   "./json/achievements.json","./manifest.json",

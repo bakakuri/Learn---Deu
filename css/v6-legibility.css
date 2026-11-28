@@ -1,0 +1,263 @@
+/* DeutschGeo v5.1 — visual clarity and mobile legibility.
+   Deliberately loaded LAST; no data, navigation or learning logic is changed. */
+:root {
+  --v6-dark:#24233a;
+  --v6-body:#4a4859;
+  --v6-muted:#65616e;
+}
+.v4-home, .page {color:var(--v6-dark);}
+.v4-home p,.page-sub,.vocab-ka,.vocab-phonetic,.fc-phonetic,.lesson-meta,.achievement-desc {
+  color:var(--v6-body);
+  line-height:1.65;
+}
+.v4-home h1,.v4-home h2,.v4-word strong,.v4-level strong,.v4-goal strong {
+  letter-spacing:normal;
+  overflow-wrap:break-word;
+  hyphens:none;
+}
+.v4-panel,.quiz-card,.vocab-card,.grammar-rule,.learn-session-card {
+  border-color:#eadfd6;
+}
+.v4-home .v4-section-head {min-width:0;}
+.v4-home .v4-section-head h2 {min-width:0;}
+.v4-hero h1 {letter-spacing:-.018em;}
+.v4-hello {color:#79502d;font-weight:800;}
+.v4-hero p {color:#484454;font-weight:550;}
+.v4-inline-link {color:#be3947;text-decoration:none;font-weight:800;}
+.v4-metric,.v4-meta-progress,.v4-level small {color:#514e60;}
+.v4-word strong {font-weight:850;word-break:normal;}
+.v4-word small {color:#4d485b;font-weight:650;}
+.v4-pronunciation p,.v4-roadmap>p,.v4-quiz-preview p {color:#555064;}
+.v4-goal small {color:#625c67;}
+.vocab-de,.fc-de,.learn-word-de,.quiz-question {overflow-wrap:anywhere;}
+.vocab-fav.v5-icon-slot,.vocab-audio-btn.v5-icon-slot {
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;
+  background:#fff8f1;border:1px solid #eae2db;border-radius:12px;
+  opacity:1;box-shadow:0 2px 6px #84695312;
+}
+.vocab-fav.v5-icon-slot.active {background:#ffe3e6;border-color:#ef9ca6;}
+.vocab-fav.v5-icon-slot.active .v5-png {filter:saturate(1.4) drop-shadow(0 1px 2px #de667a70);}
+.vocab-fav.v5-icon-slot .v5-png,.vocab-audio-btn.v5-icon-slot .v5-png {--v5-size:28px;}
+.vocab-card {padding-right:52px;padding-bottom:48px;min-height:132px;}
+.vocab-phonetic {color:#545267;font-size:.81rem;}
+.vocab-ka {font-size:.94rem;}
+.vocab-status-badge {font-size:.72rem;padding:3px 7px;}
+.v4-home .v5-png,.rs-nav-icon .v5-png,.v5-button-icon .v5-png {
+  image-rendering:auto;
+  filter:drop-shadow(0 1px 1px rgba(50,45,75,.12));
+  backface-visibility:hidden;
+}
+.v5-icon-slot {isolation:isolate;}
+.v5-png {background-color:transparent;}
+.v4-yellow-icon.v5-icon-slot {
+  width:38px;height:38px;min-width:38px;min-height:38px;
+  background:#fff3db;border:1px solid #f9e7c9;
+  border-radius:12px;margin-right:6px;vertical-align:middle;
+}
+.v4-yellow-icon .v5-png {--v5-size:34px;}
+.v4-phrase .daily-phrase-label .v5-png {--v5-size:32px;}
+.v4-word-picture.v5-icon-slot {display:flex;justify-content:center;align-items:center;width:100%;height:48px;}
+.v4-word-picture .v5-png {--v5-size:47px;}
+.v4-level-icon.v5-icon-slot {min-width:45px;min-height:45px;}
+.v4-level-icon .v5-png {--v5-size:44px;}
+.v4-bottom-nav button {color:#302c3c;}
+.v4-bottom-nav button small {line-height:1.32;white-space:normal;text-wrap:balance;}
+.v4-bottom-nav button>span.v5-icon-slot {min-height:36px;width:100%;}
+.v4-bottom-nav button .v5-png {--v5-size:34px;}
+.rs-nav-item .rs-nav-text {color:#353046;font-weight:650;}
+.rs-nav-item.active .rs-nav-text {color:#30243a;}
+.rs-nav-label {color:#71687a;}
+#right-sidebar .rs-level {color:#bb454a;}
+#right-sidebar .rs-xp-label {color:#605a6c;}
+.quiz-hint,.fc-keyboard-hint,.fc-counter,.learn-word-phonetic,.daily-phrase-phonetic,.vocab-ka-alt {color:#59546b;line-height:1.6;}
+.fc-hint {opacity:.9;}
+.vfb-btn,.page-btn {font-weight:750;font-size:.86rem;}
+.fc-btn {color:#2b283b;line-height:1.5;}
+.v5-png-button.fc-btn {gap:2px 6px;}
+.achievement-card.locked {opacity:.68;}
+/* More reliable row spacing on laptops and tablets */
+@media(min-width:601px) {
+  .v4-two-col {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .v4-word {min-height:148px;padding:12px 8px;}
+  .v4-word strong {font-size:clamp(.88rem,1.2vw,1.05rem);}
+  .v4-word small {font-size:.84rem;}
+  .v4-phrase .daily-phrase-phonetic {color:#565168;font-size:.81rem;}
+  .v4-tip {font-size:.83rem;}
+  .v4-inline-link {font-size:.79rem;}
+}
+/* Phones: give text actual physical space instead of squeezing two panels. */
+@media(max-width:600px) {
+  :root {--header-h:66px;}
+  #header {height:66px;min-height:66px;}
+  #page-area {padding:14px 14px calc(114px + env(safe-area-inset-bottom));}
+  .v4-header {gap:7px;padding:0 11px;}
+  .v4-brand {gap:5px;}
+  .v4-brand strong {font-size:.99rem;letter-spacing:-.025em;}
+  .v4-brand small {font-size:.75rem;color:#585163;}
+  .v4-account {padding:4px 8px 4px 4px;min-height:42px;font-size:.81rem;}
+  .v4-cat-menu.v5-icon-slot {width:38px;min-width:38px;min-height:42px;flex:0 0 38px;}
+  #header-profile-name {max-width:66px;}
+  .v4-search {height:49px;padding:0 10px 0 12px;margin-bottom:14px;}
+  .v4-search input {font-size:.875rem;font-weight:550;line-height:1.4;min-width:0;}
+  .v4-search button {font-size:.8rem;min-height:37px;padding:0 11px;}
+  .v4-search>span .v5-png {--v5-size:30px;}
+  .v4-home h2 {font-size:1.06rem;line-height:1.45;letter-spacing:0;font-weight:850;}
+  .v4-home .v4-panel {padding:17px 15px;border-radius:20px;}
+  .v4-section-head {align-items:center;gap:8px;margin-bottom:12px;}
+  .v4-inline-link {font-size:.79rem;min-height:35px;white-space:normal;text-align:right;}
+  .v4-inline-link .v5-png {--v5-size:23px!important;}
+  .v4-hero {min-height:320px;margin-bottom:14px;}
+  .v4-hero-text {padding:20px 0 18px 18px;width:61%;min-width:0;max-width:61%;}
+  .v4-hello {font-size:.79rem;white-space:normal;line-height:1.45;}
+  .v4-hero h1 {font-size:clamp(1.14rem,4.5vw,1.6rem);line-height:1.34;font-weight:900;}
+  .v4-hero p {font-size:.83rem;line-height:1.55;max-width:245px;margin:10px 0 14px;}
+  .v4-hero .v4-cta {font-size:.84rem;min-height:44px;padding:10px 12px;white-space:normal;text-align:center;}
+  .v4-german-ribbon {font-size:1.7rem;}
+  .v4-speech {font-size:.77rem;}
+  .v4-panel.v4-progress {margin-bottom:13px;}
+  .v4-progress-content {min-height:130px;gap:15px;}
+  .v4-ring {width:112px;height:112px;flex-basis:112px;padding:11px;}
+  .v4-ring strong {font-size:1.55rem;}
+  .v4-ring small {font-size:.79rem;color:#5a5468;}
+  .v4-metric {font-size:.85rem;line-height:1.45;margin:8px 0;}
+  .v4-metric strong {font-size:.86rem;font-variant-numeric:tabular-nums;}
+  .v4-meta-progress {font-size:.76rem;line-height:1.45;}
+  .v4-two-col {grid-template-columns:minmax(0,1fr);gap:13px;margin-bottom:13px;}
+  .v4-phrase,.v4-words {min-height:0!important;}
+  .v4-phrase .daily-phrase-label {font-size:1.05rem;line-height:1.5;margin-bottom:12px;}
+  .v4-phrase .daily-phrase-de {font-size:1.12rem;max-width:100%;padding:13px;}
+  .v4-phrase .daily-phrase-ka {font-size:.96rem;line-height:1.55;margin-top:9px;}
+  .v4-phrase .daily-phrase-phonetic {font-size:.83rem;line-height:1.55;color:#5e5772;}
+  .v4-phrase .learn-audio-btn {font-size:.9rem;min-height:44px;padding:8px 14px;}
+  .v4-tip {font-size:.85rem;line-height:1.55;padding:10px 12px;margin-top:11px;}
+  .v4-word-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+  .v4-word {min-height:148px;padding:10px 7px;border-radius:16px;gap:7px;}
+  .v4-word strong {font-size:clamp(.82rem,3.45vw,.99rem);line-height:1.45;}
+  .v4-word small {font-size:.85rem;line-height:1.5;}
+  .v4-word-picture.v5-icon-slot {height:48px;}
+  .v4-word-picture .v5-png {--v5-size:48px;}
+  .v4-all-words {font-size:.88rem;margin-top:12px;}
+  .v4-pronunciation {min-height:183px;gap:10px;margin-bottom:13px;}
+  .v4-pronunciation p {font-size:.86rem;line-height:1.6;}
+  .v4-pronunciation .v4-sound {font-size:1rem;min-height:45px;padding:8px 12px;max-width:100%;margin-top:12px;}
+  .v4-mic {height:145px;margin-right:-9px;}
+  .v4-wave {height:36px;margin-top:10px;}
+  .v4-roadmap {margin-bottom:13px;}
+  .v4-roadmap>p {font-size:.88rem;line-height:1.6;margin-bottom:12px;}
+  .v4-level-list {gap:10px;padding-bottom:14px;}
+  .v4-level {flex:0 0 142px;min-height:145px;padding:12px;gap:8px;}
+  .v4-level-badge {font-size:.91rem;padding:4px 10px;}
+  .v4-level strong {font-size:.9rem;line-height:1.4;}
+  .v4-level small {font-size:.8rem;line-height:1.4;}
+  .v4-level-icon .v5-png {--v5-size:40px;}
+  .v4-quiz-preview {gap:8px;margin-bottom:13px;}
+  .v4-quiz-copy {flex-basis:61%;}
+  .v4-quiz-preview p {font-size:.88rem;line-height:1.55;}
+  .v4-quiz-preview .v4-cta {font-size:.92rem;min-height:46px;}
+  .v4-goals {margin-bottom:13px;}
+  .v4-goal-items {gap:10px;}
+  .v4-goal {min-height:64px;padding:11px 12px;}
+  .v4-goal strong {font-size:.89rem;line-height:1.5;}
+  .v4-goal small {font-size:.8rem;line-height:1.4;}
+  .v4-goal-count {font-size:.85rem;}
+  .v4-bottom-nav {padding:8px 7px calc(7px + env(safe-area-inset-bottom));gap:4px;}
+  .v4-bottom-nav button {min-height:63px;padding:6px 2px;gap:4px;border-radius:15px;}
+  .v4-bottom-nav button small {font-size:.73rem;line-height:1.3;max-width:100%;}
+  .v4-bottom-nav button .v5-png {--v5-size:34px!important;}
+  .v4-bottom-nav button>span.v5-icon-slot {min-height:36px;}
+  .page-sub,.lesson-meta,.grammar-rule-title,.vfb-btn,.quiz-hint,.fc-hint {font-size:.89rem;line-height:1.6;}
+  .page-title {font-size:1.45rem;line-height:1.4;}
+  .vocab-de {font-size:1.1rem;}
+  .vocab-ka {font-size:.94rem;}
+  .vocab-phonetic,.vocab-ka-alt {font-size:.85rem;color:#615b70;}
+  .fc-btn {font-size:.87rem;min-width:0;line-height:1.5;}
+  .fc-btn small {font-size:.75rem;}
+  .vocab-filter-bar {gap:7px;}
+  .vfb-btn {min-height:41px;font-size:.85rem;padding:7px 13px;}
+  .quiz-opt {min-height:51px;font-size:1rem;}
+  .quiz-question {font-size:clamp(1.35rem,5vw,1.85rem);}
+  .fc-keyboard-hint {font-size:.79rem;line-height:1.6;}
+  .settings-row-info .desc,.achievement-desc {font-size:.85rem;color:#635d6b;}
+  .rs-nav-item {min-height:49px;}
+  .rs-nav-text {font-size:.93rem;}
+}
+/* True narrow phones: separate illustration from text rather than overlap. */
+@media(max-width:430px) {
+  .v4-hero {min-height:405px;display:block;overflow:hidden;}
+  .v4-hero-text {padding:17px 18px 0;width:100%;max-width:100%;z-index:5;}
+  .v4-hero h1 {font-size:clamp(1.27rem,5vw,1.47rem);line-height:1.32;max-width:345px;}
+  .v4-hero p {font-size:.86rem;max-width:335px;margin:7px 0 10px;line-height:1.5;}
+  .v4-hero .v4-cta {min-height:45px;font-size:.88rem;padding:8px 18px;}
+  .v4-hero-art {inset:auto 0 0 0;height:166px;z-index:2;}
+  .v4-student {width:42%;height:auto;left:22%;bottom:-11px;}
+  .v4-gate {width:51%;height:auto;right:-3%;bottom:8px;}
+  .v4-hero-sun {right:2%;top:1%;width:200px;height:135px;}
+  .v4-speech {left:30%;top:-2px;font-size:.8rem;}
+  .v4-german-ribbon {right:5%;top:11%;font-size:1.65rem;}
+  .v4-hero-art .v5-ornament.one {display:none;}
+  .v4-hero::after {bottom:-90px;}
+  .v4-progress-content {gap:11px;}
+  .v4-ring {width:97px;height:97px;flex-basis:97px;padding:9px;}
+  .v4-ring strong {font-size:1.35rem;}
+  .v4-ring small {font-size:.71rem;}
+  .v4-progress-details {min-width:0;}
+  .v4-metric {font-size:.79rem;gap:3px;}
+  .v4-word strong {font-size:.83rem;}
+  .v4-word small {font-size:.8rem;}
+  .v4-pronunciation {min-height:185px;}
+  .v4-pronunciation-copy {min-width:0;}
+  .v4-mic {height:122px;width:100px;object-fit:contain;}
+}
+@media(max-width:355px) {
+  .v4-brand strong {font-size:.88rem;}
+  .v4-account #header-profile-name {display:none;}
+  .v4-hero {min-height:425px;}
+  .v4-hero h1 {font-size:1.24rem;}
+  .v4-two-col {grid-template-columns:minmax(0,1fr);}
+  .v4-word-grid {gap:6px;}
+  .v4-word {padding:8px 3px;}
+  .v4-word strong {font-size:.8rem;}
+  .v4-word small {font-size:.76rem;}
+  .v4-bottom-nav button small {font-size:.69rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .v4-home .v4-panel,.v4-word,.v4-level,.v5-png {animation:none!important;transition:none!important;}
+}
+
+/* Increase visible pictogram area without changing the PNG atlas */
+.v5-png {filter:saturate(1.17) contrast(1.10) drop-shadow(0 1px 1px #514b7840);}
+.v4-bottom-nav button.active .v5-png {filter:saturate(1.3) contrast(1.15) drop-shadow(0 1px 1px #81552845);}
+.vocab-fav.active .v5-png,.v5-png-button.fc-btn.easy .v5-png {filter:saturate(1.3) contrast(1.2);}
+.achievement-icon.v5-icon-slot {display:flex;align-items:center;justify-content:center;min-height:64px;}
+.v5-png-button.learn-audio-btn {min-height:44px;line-height:1.5;}
+.v5-png-button.quiz-next-btn {min-height:45px;line-height:1.5;}
+.v5-png-button.vfb-btn {min-height:42px;line-height:1.45;}
+.rs-nav-icon.v5-icon-slot {min-width:37px;width:37px;}
+.rs-nav-icon .v5-png {--v5-size:36px;}
+/* Explicitly keep the selectable dark palette readable too. */
+[data-theme="dark"] .v4-home,[data-theme="dark"] .page {color:#f1edff;}
+[data-theme="dark"] .v4-home :is(h2,p,.v4-metric,.v4-level small,.v4-pronunciation p,.v4-quiz-preview p,.v4-goal strong) {color:#f1edff;}
+[data-theme="dark"] .v4-home .v4-panel {background-image:linear-gradient(150deg,#272638,#272436)!important;border-color:#494457;}
+[data-theme="dark"] .v4-home .v4-progress .v4-metric strong,
+[data-theme="dark"] .v4-home .v4-ring strong {color:#24233a;}
+[data-theme="dark"] .v4-home .v4-progress .v4-metric strong {color:#f2efff;}
+[data-theme="dark"] .v4-home .v4-phrase .daily-phrase-label {color:#f2efff;}
+[data-theme="dark"] .v4-home .v4-phrase .daily-phrase-de {color:#28233b;}
+[data-theme="dark"] .v4-home .v4-phrase .daily-phrase-ka,
+[data-theme="dark"] .v4-home .v4-phrase .daily-phrase-phonetic {color:#d9d5ea;}
+[data-theme="dark"] .v4-home .v4-word strong,[data-theme="dark"] .v4-home .v4-word small,
+[data-theme="dark"] .v4-home .v4-level strong,[data-theme="dark"] .v4-home .v4-level small {color:#302941;}
+[data-theme="dark"] .v4-hero h1,[data-theme="dark"] .v4-hero p {color:#29263d;}
+[data-theme="dark"] .v4-word,[data-theme="dark"] .v4-level {color:#29263d;}
+[data-theme="dark"] .v4-bottom-nav {background:#272538f3;border-color:#494457;}
+[data-theme="dark"] .v4-bottom-nav button {color:#e8e2ff;}
+[data-theme="dark"] .v4-bottom-nav button.active {color:#28253b;}
+[data-theme="dark"] .rs-nav-text {color:#352e41;}
+[data-theme="dark"] .v4-search input {color:#302c42;}
+@media(max-width:600px) {
+  #page-area .vocab-grid {grid-template-columns:minmax(0,1fr)!important;}
+  .vocab-card {padding:18px 54px 52px 17px;}
+  .learn-session-card,.quiz-card,.flashcard-face {padding:18px 16px;}
+  .flashcard-actions {gap:7px;}
+}

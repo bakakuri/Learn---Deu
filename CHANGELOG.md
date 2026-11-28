@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-11-28 — v5.1 Readability & PNG Icon Refinement
+
+- გადიდდა მობილურის პატარა Georgian ტექსტები, ფონეტიკური წარწერები და მოქმედების ღილაკები
+- დღის სიტყვები/ფრაზა გამოეყო ორ ვიწრო სვეტს; narrow-screen hero ვერტიკალურად მოეწყო
+- გაუმჯობესდა PNG აიკონების მკაფიოობა, ზომები და ხილვადობა
+- შესწორდა ripple ანიმაციის შემდეგ დარჩენილი overflow:hidden, რომელიც ტექსტს ჭრიდა
+- დამატებულია mobile CSS regression assertions და dark-mode ტექსტის კონტრასტი
+
+# CHANGELOG
+
 ## 2026-11-28 — v5.0 Transparent PNG Icon System + Motion
 
 - დამატებულია 24 თემატური PNG ხატულა ერთ გამჭვირვალე sprite atlas-ში

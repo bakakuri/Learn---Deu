@@ -196,10 +196,16 @@ function bindActions(){
       ripple.className="v5-ripple";
       ripple.style.left=(event.clientX-rect.left)+"px";
       ripple.style.top=(event.clientY-rect.top)+"px";
+      const oldPosition=button.style.position;
+      const oldOverflow=button.style.overflow;
       if(getComputedStyle(button).position==="static")button.style.position="relative";
       button.style.overflow="hidden";
       button.appendChild(ripple);
-      ripple.addEventListener("animationend",()=>ripple.remove(),{once:true});
+      ripple.addEventListener("animationend",()=>{
+        ripple.remove();
+        button.style.overflow=oldOverflow;
+        button.style.position=oldPosition;
+      },{once:true});
     }
   },{passive:true});
 }
