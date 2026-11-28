@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-11-28 — v5.0 Transparent PNG Icon System + Motion
+
+- დამატებულია 24 თემატური PNG ხატულა ერთ გამჭვირვალე sprite atlas-ში
+- SVG-ის გარეშე განახლდა მობილური ნავიგაციის, ლექსიკონის, აუდიოს, ქვიზის, ბარათებისა და სხვა ღილაკების ხატულები
+- დამატებულია რეაქციული UI ანიმაციები, ნაზი floating illustration, scroll reveal, shimmer, progress-ring transitions, press ripple და motion accessibility
+- SRS/გაკვეთილები/ქვიზები და ანგარიშის პროგრესი უცვლელი ლოგიკით რჩება
+- PWA cache v6 შეიცავს PNG ატლასსა და ახალ მოდულებს
+- გაფართოებულია Node.js ტესტები: PNG transparency, sprite geometry, sources და service worker რესურსები
+
+# CHANGELOG
+
 ## 2026-11-28 — v4.0 Warm Mobile Design
 
 - ახალი მომრგვალებული, კრემისფერი/კორალისფერი მობილური დიზაინი მომხმარებლის რეფერენსის მიხედვით

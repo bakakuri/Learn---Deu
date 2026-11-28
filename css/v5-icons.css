@@ -1,0 +1,79 @@
+/* DeutschGeo v5 — all UI glyphs below are PNG sprites, never SVG.
+   One transparent 576×384 RGBA atlas with 24 hand-illustrated 96×96 PNG cells. */
+.v5-png {
+  --v5-size:32px;
+  --v5-x:0%;
+  --v5-y:0%;
+  display:inline-block;
+  width:var(--v5-size);height:var(--v5-size);
+  min-width:var(--v5-size);min-height:var(--v5-size);
+  flex:0 0 var(--v5-size);
+  vertical-align:middle;
+  background-image:url("../assets/png/ui/illustrated-icons.png");
+  background-size:600% 400%;
+  background-position:var(--v5-x) var(--v5-y);
+  background-repeat:no-repeat;
+  image-rendering:auto;
+  filter:drop-shadow(0 2px 2px rgba(53,47,75,.11));
+  pointer-events:none;
+}
+#mobile-nav button>span.v5-icon-slot {display:grid;place-items:center;}
+#mobile-nav .v5-png {--v5-size:37px;}
+.rs-nav-icon.v5-icon-slot {width:32px;min-width:32px;display:flex;align-items:center;}
+.rs-nav-icon .v5-png {--v5-size:31px;}
+.v4-yellow-icon.v5-icon-slot {display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;}
+.v4-yellow-icon .v5-png {--v5-size:33px;}
+.v4-search>span.v5-icon-slot {display:inline-flex;align-items:center;justify-content:center;transform:none;}
+.v4-search>span .v5-png {--v5-size:30px;}
+.v4-sound>span.v5-icon-slot {display:flex;align-items:center;}
+.v4-sound .v5-png {--v5-size:31px;}
+.v4-word-picture.v5-icon-slot {display:block;font-size:0;}
+.v4-word-picture .v5-png {--v5-size:40px;}
+.v4-level-icon.v5-icon-slot {display:flex;align-items:center;}
+.v4-level-icon .v5-png {--v5-size:42px;}
+.v4-target.v5-icon-slot .v5-png {--v5-size:84px;filter:drop-shadow(0 10px 13px #f36d6550);}
+.v4-target.v5-icon-slot {font-size:0;display:flex;}
+.v4-cta>span.v5-icon-slot {display:inline-flex;align-items:center;}
+.v4-cta .v5-png {--v5-size:25px;}
+.v4-round-action.v5-icon-slot .v5-png {--v5-size:37px;}
+.v4-cat-menu.v5-icon-slot .v5-png {--v5-size:26px;}
+.v4-goal-check.v5-icon-slot .v5-png {--v5-size:28px;}
+.v4-goal-check.v5-icon-slot {background:#d8fff1;border-color:#a7eac9;}
+.stat-card-icon.v5-icon-slot .v5-png {--v5-size:46px;}
+.stat-card-icon.v5-icon-slot {background:transparent!important;}
+.vocab-audio-btn.v5-icon-slot .v5-png {--v5-size:27px;}
+.vocab-fav.v5-icon-slot .v5-png {--v5-size:27px;}
+.achievement-icon.v5-icon-slot .v5-png {--v5-size:55px;}
+.v5-button-icon {display:inline-flex;align-items:center;justify-content:center;line-height:0;flex-shrink:0;}
+.v5-button-icon .v5-png {--v5-size:27px;}
+.v5-previous .v5-png {transform:rotate(180deg);}
+.v4-phrase .daily-phrase-label.v5-label-icon::before {display:none;}
+.v4-phrase .daily-phrase-label.v5-label-icon {display:flex;align-items:center;gap:7px;}
+.v4-phrase .daily-phrase-label .v5-png {--v5-size:30px;}
+.v4-search button .v5-png {--v5-size:20px;}
+.v5-ornament {position:absolute;pointer-events:none;z-index:2;opacity:.9;}
+.v5-ornament .v5-png {--v5-size:57px;filter:drop-shadow(0 9px 12px #5455a52f);}
+.v4-hero-art .v5-ornament.one {top:6%;right:30%;}
+.v4-hero-art .v5-ornament.two {bottom:13%;right:10%;}
+.v4-words .v5-ornament {right:-18px;top:-16px;opacity:.4;}
+.v4-progress .v5-ornament {right:15px;bottom:-18px;opacity:.22;}
+.v4-quiz-preview .v5-ornament {right:26%;bottom:-15px;opacity:.23;}
+@media(max-width:600px) {
+  .v4-bottom-nav .v5-png,#mobile-nav .v5-png {--v5-size:32px;}
+  .v4-yellow-icon .v5-png {--v5-size:28px;}
+  .v4-word-picture .v5-png {--v5-size:29px;}
+  .v4-level-icon .v5-png {--v5-size:30px;}
+  .v4-target .v5-png {--v5-size:65px;}
+  .v4-hero-art .v5-ornament.one {right:23%;top:8%;}
+  .v4-hero-art .v5-ornament.one .v5-png {--v5-size:36px;}
+  .v4-hero-art .v5-ornament.two {display:none;}
+}
+
+.v4-inline-link.v5-png-button {display:inline-flex;align-items:center;flex-direction:row-reverse;gap:2px;}
+.v4-inline-link.v5-png-button .v5-png {--v5-size:19px;}
+.v5-png-button:not(.v4-inline-link) {display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.v5-png-button.fc-btn {flex-wrap:wrap;align-content:center;}
+.v5-png-button.fc-btn .v5-png {--v5-size:30px;}
+.v5-png-button.learn-audio-btn .v5-png {--v5-size:24px;}
+.v5-png-button.quiz-next-btn .v5-png {--v5-size:24px;}
+.v5-png-button.vfb-btn .v5-png {--v5-size:19px;}
